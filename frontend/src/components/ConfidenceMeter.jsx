@@ -1,15 +1,25 @@
-export default function ConfidenceMeter({ label, value, colorClass = 'bg-indigo-500' }) {
+export default function ConfidenceMeter({ label, value, tone = 'forest' }) {
   const pct = Math.max(0, Math.min(100, Math.round((value || 0) * 100)))
+  const barColor =
+    tone === 'ink'
+      ? 'bg-[#121814]'
+      : tone === 'muted'
+        ? 'bg-[#7A8C80]'
+        : 'bg-[#1F4A36]'
 
   return (
-    <div>
-      <div className="mb-1 flex items-center justify-between text-xs">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-semibold text-slate-200">{pct}%</span>
+    <div className="space-y-1.5">
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#657268]">
+          {label}
+        </span>
+        <span className="editorial-tabular font-mono text-xs font-medium text-[#121814]">
+          {pct}%
+        </span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+      <div className="h-[3px] w-full bg-[#E4E2DA]">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${colorClass}`}
+          className={`h-full transition-all duration-300 ease-out ${barColor}`}
           style={{ width: `${pct}%` }}
         />
       </div>

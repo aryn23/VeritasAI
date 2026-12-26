@@ -1,7 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #FAF9F6;
+  --color-paper-muted: #F3F1EC;
+  --color-ink: #121814;
+  --color-ink-secondary: #3E4A42;
+  --color-ink-muted: #657268;
+  --color-rule: #DFDDD4;
+  --color-rule-soft: #EAE8E0;
+  --color-forest: #1F4A36;
+  --color-forest-dark: #163627;
+  --color-forest-soft: #E9EFEA;
+  --color-forest-mid: #4E7260;
+}
+
 @layer base {
-  body {
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  html {
+    background-color: #FAF9F6;
+    color: #121814;
+    font-family: var(--font-sans);
   }
+
+  button,
+  select,
+  a,
+  input[type="checkbox"],
+  label[for] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1F4A36;
+    outline-offset: 2px;
+  }
+}
+
+.editorial-tabular {
+  font-variant-numeric: tabular-nums;
 }
