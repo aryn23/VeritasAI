@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     chroma_collection_name: str = "veritas_evidence"
     llm_provider: str = "groq"
     groq_api_key: str = ""
-    groq_model: str = "llama-3.1-8b-instant"
+    groq_model: str = "openai/gpt-oss-20b"
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",

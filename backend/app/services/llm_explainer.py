@@ -47,7 +47,7 @@ class LLMProvider(ABC):
 class GroqLLMProvider(LLMProvider):
     """Groq API implementation reading credentials strictly from environment/settings."""
 
-    def __init__(self, api_key: str, model: str = "llama-3.1-8b-instant") -> None:
+    def __init__(self, api_key: str, model: str = "openai/gpt-oss-20b") -> None:
         if not api_key.strip():
             raise ValueError("GROQ_API_KEY is empty")
         from groq import Groq
