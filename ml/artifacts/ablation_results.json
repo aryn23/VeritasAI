@@ -1,0 +1,62 @@
+{
+  "evaluation_dataset": "SciFact dev (held-out)",
+  "num_claims": 300,
+  "verifiable_claims_with_gold_docs": 300,
+  "top_k": 5,
+  "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "systems": [
+    {
+      "id": "ml_only",
+      "name": "1. ML-Only (LIAR TF-IDF)",
+      "accuracy": 0.2733,
+      "precision_macro": 0.2024,
+      "recall_macro": 0.3263,
+      "f1_macro": 0.225,
+      "recall_at_k": null,
+      "avg_latency_ms": 0.22,
+      "note": "Cross-domain baseline trained on political claims; cannot output NOT_ENOUGH_INFO."
+    },
+    {
+      "id": "ml_retrieval",
+      "name": "2. ML + ChromaDB Retrieval",
+      "accuracy": 0.47,
+      "precision_macro": 0.4152,
+      "recall_macro": 0.3851,
+      "f1_macro": 0.3025,
+      "recall_at_k": 0.7567,
+      "mean_top1_similarity": 0.6191,
+      "avg_latency_ms": 9.49,
+      "note": "Similarity threshold alone cannot detect contradictions (REFUTES)."
+    },
+    {
+      "id": "ml_retrieval_nli",
+      "name": "3. ML + Retrieval + NLI",
+      "accuracy": 0.5567,
+      "precision_macro": 0.5529,
+      "recall_macro": 0.5429,
+      "f1_macro": 0.5465,
+      "recall_at_k": 0.7567,
+      "conflict_rate": 0.07,
+      "low_evidence_rate": 0.2867,
+      "avg_latency_ms": 379.22,
+      "note": "Distinguishes entailment, contradiction, and insufficient evidence."
+    },
+    {
+      "id": "full_hybrid",
+      "name": "4. Full Hybrid (+ Explainer)",
+      "accuracy": 0.5567,
+      "precision_macro": 0.5529,
+      "recall_macro": 0.5429,
+      "f1_macro": 0.5465,
+      "recall_at_k": 0.7567,
+      "citation_grounding_rate": 1.0,
+      "explanation_sample_size": 20,
+      "providers_used": [
+        "deterministic_fallback"
+      ],
+      "avg_latency_ms": 369.6,
+      "note": "Explanation layer never overrides the NLI verdict; adds [E#] citations."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & secrets (NEVER commit real keys)
+.env
+.env.local
+
+# Data, vector DB & large model artifacts
+data/
+chroma_db/
+ml/artifacts/*.joblib
+ml/artifacts/*.pkl
+ml/artifacts/*.pt
+
+# Frontend (Phase 8)
+frontend/node_modules/
+frontend/dist/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
